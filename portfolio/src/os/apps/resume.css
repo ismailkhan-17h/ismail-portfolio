@@ -1,0 +1,18 @@
+/* Résumé placeholder: reuses the About Me look (about.css) */
+.rs-note { margin-top: 10px; color: #9c492e; font-size: 14px; }
+.rs-open {
+  --k-r: 14px;
+  position: absolute;
+  left: 60px;
+  top: 150px;
+  width: 200px;
+  height: 30px;
+  border-radius: 15px;
+  background: linear-gradient(#f3874f, #e1602a);
+  color: #fff;
+  font-size: 16px;
+  line-height: 30px;
+  text-align: center;
+  z-index: 3;
+}
+.rs-open:active { filter: brightness(0.92); }
