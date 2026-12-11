@@ -9,7 +9,7 @@ export const profile = {
   photo: '/me.jpeg', 
   tagline: 'I build the data pipelines that power data-driven decisions.',
   bio: [
-    "Hi, I'm Ismail, a Computer Science Engineering student specialising in AI & ML.",
+    "Hi, I'm Ismail, a Computer Science Engineering student specialising in AI & ML at Presidency University, Bengaluru.",
     'I am looking for data internships where I can work with SQL, Python and ETL pipelines. I started with AI and NLP models, then fell in love with the data pipelines that feed them.',
     'Right now I am learning data engineering fundamentals and building towards Databricks and PySpark pipelines.',
   ],
@@ -83,7 +83,7 @@ export const certifications = [
     tagline: 'Coddy · Nov 2026. Opens the certificate.',
     url: 'https://coddy.tech/certifications/cWoLvH-prompts-aKdCGB',
     color: '#f59e0b',
-    icon: 'spark',
+    icon: 'award',
   },
 ];
 

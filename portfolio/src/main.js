@@ -10,8 +10,7 @@ import { initStylus } from './stylus.js';
 import { buttonFor, keyOf } from './os/keymap.js';
 import { OS } from './os/os.js';
 import { track, once, firstFrame, slug } from './metrics.js';
-import { projects, learning, certifications } from './content.js';
-import { esc } from './os/ui.js';
+import { esc, folderIcon } from './os/ui.js';
 
 const DEG = Math.PI / 180;
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
@@ -387,6 +386,7 @@ let closeTimer = 0;
 function closeLid() {
   if (state.target === 0) return;
   pendingApp = null;
+  pendingFolder = null;
   os.shutdown();
   setScreens(false);
   resetView();
@@ -405,6 +405,7 @@ const jump = document.getElementById('jump');
 const jumpBtn = document.getElementById('jump-btn');
 const jumpMenu = document.getElementById('jump-menu');
 let pendingApp = null;
+let pendingFolder = null; // a folder to open once the lid is up
 {
   // each row is the app as the home menu shows it: its icon tile, its name and
   // its one-line description. The projects sit together in a recessed tray,
@@ -420,13 +421,16 @@ let pendingApp = null;
         <span class="jump-text" aria-hidden="true"><b>${esc(app.title)}</b><em>${esc(short)}</em>${sub ? `<small>${esc(sub === true ? app.subtitle : sub)}</small>` : ''}</span>
       </button>`;
   };
+  // folders appear as one entry each (not the apps inside them)
+  const folderItem = (f) => `<button type="button" data-folder="${f.id}" style="--accent:#e7dcc0" aria-label="${esc(f.title)} folder">
+        <span class="jump-tile"><span class="hm-icon">${folderIcon(f.title)}</span></span>
+        <span class="jump-text" aria-hidden="true"><b>${esc(f.title)}</b><em>${esc(f.short || f.title)}</em><small>${esc(f.blurb || '')}</small></span>
+      </button>`;
   jumpMenu.innerHTML = `<div class="jump-scroll">
     ${item('about')}
     ${item('resume')}
     ${item('work')}
-    <div class="jump-tray"><p>Projects</p>${projects.map((p) => item(p.id, false)).join('')}</div>
-    <div class="jump-tray"><p>Learning</p>${learning.map((l) => item(l.id, false)).join('')}</div>
-    <div class="jump-tray"><p>Certifications</p>${certifications.map((c) => item(c.id, false)).join('')}</div>
+    ${os.folders.map(folderItem).join('')}
     ${item('contact', 'Email, LinkedIn, GitHub and more')}
   </div>`;
 }
@@ -453,8 +457,14 @@ function showJump(on) {
 showJump(true);
 jumpBtn.addEventListener('click', () => setJumpOpen(jumpMenu.hidden, false));
 jumpMenu.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-app]');
+  const b = e.target.closest('[data-app], [data-folder]');
   if (!b) return;
+  if (b.dataset.folder) {
+    pendingFolder = b.dataset.folder;
+    track(`jump/${pendingFolder}`, `Jumped to the ${b.getAttribute('aria-label')}`);
+    openLid();
+    return;
+  }
   const target = os.apps.find((a) => a.id === b.dataset.app);
   if (target?.href) {
     window.open(target.href, '_blank', 'noopener,noreferrer'); // a shortcut: straight to GitHub
@@ -1004,6 +1014,11 @@ function frame(now) {
         const i = os.apps.findIndex((a) => a.id === pendingApp);
         pendingApp = null;
         if (i >= 0) os.launch(i);
+      }
+      if (pendingFolder) {
+        const f = os.folders.find((x) => x.id === pendingFolder);
+        pendingFolder = null;
+        if (f) os.openFolder(f);
       }
     } else if (state.p === 0 && state.target === 0) {
       setHint('closed');

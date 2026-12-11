@@ -14,6 +14,7 @@ export const ICONS = {
   rocket: svg('<path d="M12 3c3 2 4.5 5.2 4.5 8.5 0 1.7-.4 3.2-1 4.5h-7c-.6-1.3-1-2.8-1-4.5C7.5 8.2 9 5 12 3z"/><circle cx="12" cy="10" r="1.7"/><path d="M8 14l-2.5 3 3 .2M16 14l2.5 3-3 .2M10.5 19.5L12 21l1.5-1.5"/>'),
   cube: svg('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/>'),
   spark: svg('<path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9z"/><path d="M19 3v3M17.5 4.5h3"/>'),
+  award: svg('<circle cx="12" cy="9" r="6"/><path d="M9.3 9.2l1.9 1.9 3.5-3.7"/><path d="M9.2 14.3L7.5 21l4.5-2.5 4.5 2.5-1.7-6.7"/>'),
   mail: svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/>'),
   gba: svg('<rect x="2" y="6.5" width="20" height="11" rx="4"/><rect x="8" y="9" width="8" height="6" rx="1"/><path d="M4.6 12h2M5.6 11v2"/><path d="M17.6 11.2h.01M19.2 13h.01" stroke-width="2.4"/>'),
   nds: svg('<rect x="4" y="2.5" width="16" height="8.5" rx="1.8"/><rect x="4" y="13" width="16" height="8.5" rx="1.8"/><rect x="8" y="4.8" width="8" height="4" rx=".5"/><rect x="8.5" y="15.3" width="7" height="4" rx=".5"/><path d="M5.6 17.3h1.2M17.4 16.6h.01M17.4 18.2h.01"/>'),
@@ -51,13 +52,20 @@ const art = (box, inner) => `<svg viewBox="${box}" aria-hidden="true">${inner}</
 // The home menu's folders, drawn like the handheld's own: a manila folder with
 // its name written on the front, and the same folder opened (the first icon
 // inside a folder, which closes it). Full colour, so not through svg() above.
+// A folder can show a picture instead of its name: add its title here.
+const FOLDER_GLYPHS = {
+  Certifications:
+    '<path d="M28 44.5l-2.2 8.5 6.2-3.4 6.2 3.4-2.2-8.5" fill="#c8553a"/>' +
+    '<circle cx="32" cy="37" r="8" fill="#fffdf6" stroke="#80570f" stroke-width="2"/>' +
+    '<path d="M28.3 37.3l2.8 2.8 4.8-5.2" fill="none" stroke="#80570f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+};
 export const folderIcon = (name) =>
   `<svg class="hm-fsvg" viewBox="0 0 64 64" aria-hidden="true">
     <path d="M8 11h15.5l5 5H56a3 3 0 0 1 3 3v33a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z" fill="#d49b2f"/>
     <rect x="10" y="19" width="44" height="17" rx="1.5" fill="#fffdf6"/>
     <path d="M5 26.5a3 3 0 0 1 3-3h48a3 3 0 0 1 3 3V52a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" fill="#f3c24f"/>
     <path d="M8 25.5h48" stroke="#fbe09a" stroke-width="1.6" stroke-linecap="round"/>
-    <text x="32" y="44.5" text-anchor="middle" font-size="${name.length > 7 ? 9.5 : 11}" font-weight="900" fill="#80570f">${esc(name)}</text>
+    ${FOLDER_GLYPHS[name] || `<text x="32" y="44.5" text-anchor="middle" font-size="${name.length > 7 ? 9.5 : 11}" font-weight="900" fill="#80570f">${esc(name)}</text>`}
   </svg>`;
 export const FOLDER_OPEN = `<svg class="hm-fsvg" viewBox="0 0 64 64" aria-hidden="true">
     <path d="M8 9h15.5l5 5H56a3 3 0 0 1 3 3v31H5V12a3 3 0 0 1 3-3z" fill="#d49b2f"/>

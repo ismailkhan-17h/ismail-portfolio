@@ -37,7 +37,7 @@ export function buildApps() {
 // Folders on the home menu, as on the handheld. Each takes the place of its
 // first app; the rest of the home menu keeps its order.
 export const FOLDERS = [
-  { id: 'projects', title: 'Projects', noun: 'projects', apps: projects.map((p) => p.id) },
-  { id: 'learning', title: 'Learning', noun: 'repos', apps: learning.map((l) => l.id) },
-  { id: 'certifications', title: 'Certifications', noun: 'certificates', apps: certifications.map((c) => c.id) },
+  { id: 'projects', title: 'Projects', blurb: 'Things I have built', noun: 'projects', apps: projects.map((p) => p.id) },
+  { id: 'learning', title: 'Learnings', blurb: 'SQL and Python practice', noun: 'repos', apps: learning.map((l) => l.id) },
+  { id: 'certifications', title: 'Certifications', short: 'Certs', blurb: 'Courses and certificates', noun: 'certificates', apps: certifications.map((c) => c.id) },
 ];

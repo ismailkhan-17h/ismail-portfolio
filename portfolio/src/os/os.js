@@ -169,6 +169,7 @@ export class OS {
         <div class="hm-balloon"></div>
         <div class="hm-stripes"></div>
         <button class="hm-open" type="button">Open</button>
+        <button class="hm-back" type="button" hidden>Back</button>
       </div>`;
 
     const q = (s) => this.bottom.querySelector(s);
@@ -199,6 +200,7 @@ export class OS {
       else if (zoom) this.setRows(this.rows + Number(zoom.dataset.zoom));
     });
     q('.hm-open').addEventListener('click', () => this.activate());
+    q('.hm-back').addEventListener('click', () => this.closeFolder());
     const step = () => (ZOOMS[this.rows].tile + ZOOMS[this.rows].gap) * 2;
     q('.hm-arrow-l').addEventListener('click', () => this.scroll.scrollBy({ left: -step(), behavior: 'smooth' }));
     q('.hm-arrow-r').addEventListener('click', () => this.scroll.scrollBy({ left: step(), behavior: 'smooth' }));
@@ -317,6 +319,7 @@ export class OS {
     }
     this.tray.innerHTML = html;
     this.tray.classList.toggle('in-folder', !!this.folder);
+    this.bottom.querySelector('.hm-back').hidden = !this.folder; // a visible way out of a folder
     // icons drop in when a folder opens or closes, as on the handheld
     if (into && !reducedMotion()) {
       this.tray.classList.remove('into');

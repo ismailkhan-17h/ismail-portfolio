@@ -225,6 +225,10 @@ body {
   width: 58%;
   height: 58%;
 }
+.jump-tile .hm-icon .hm-fsvg {
+  width: 88%;
+  height: 88%;
+}
 .jump-text {
   display: grid;
   min-width: 0;
@@ -243,7 +247,10 @@ body {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-/* the projects, together in a recessed tray */
+/* groups (projects, learning, certifications), each in a recessed tray */
+.jump-trays {
+  display: contents;
+}
 .jump-tray {
   margin: 4px 0;
   padding: 4px;
@@ -303,8 +310,8 @@ body {
     overflow: visible;
   }
   .jump-menu button {
-    gap: 8px;
-    padding: 6px;
+    gap: 6px;
+    padding: 6px 4px;
   }
   .jump-menu .jump-tile {
     width: 30px;
@@ -318,24 +325,35 @@ body {
   .jump-text em {
     display: block;
     overflow: hidden;
-    font-size: 13px;
+    font-size: 12.5px;
     font-style: normal;
     font-weight: 800;
     white-space: nowrap;
     text-overflow: ellipsis;
     color: rgba(255, 255, 255, 0.92);
   }
-  .jump-tray {
+  /* the trays sit side by side in one row, each as wide as its item count */
+  .jump-trays {
     grid-column: 1 / -1;
-    grid-row: 2;
+    display: flex;
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .jump-tray {
+    flex: var(--n, 1) 1 0;
+    min-width: 0;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    margin: 2px 0 0;
+    grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr));
+    margin: 0;
     padding: 3px 3px 5px;
   }
   .jump-tray p {
     grid-column: 1 / -1;
     margin: 3px 6px 1px;
+    overflow: hidden;
+    font-size: 10.5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
   .jump-tray button {
     flex-direction: column;
@@ -353,6 +371,7 @@ body {
     white-space: normal;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
   }
 }
@@ -927,6 +946,7 @@ html:not(.sharp) .screen-lcd:has(.hires) {
   /* project taglines can be long: two lines at most */
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -1309,6 +1329,28 @@ html:not(.sharp) .screen-lcd:has(.hires) {
   transition: transform 0.1s;
 }
 .hm-open:active {
+  transform: scale(0.96);
+}
+/* leaves an open folder (the folder's own icon and B / Esc do the same) */
+.hm-back {
+  position: absolute;
+  left: 8px;
+  bottom: 4px;
+  width: 52px;
+  height: 32px;
+  border: 1.5px solid #c6c6c2;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 900;
+  background: linear-gradient(#ffffff, #ebebe8);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.hm-back[hidden] {
+  display: none;
+}
+.hm-back:active {
   transform: scale(0.96);
 }
 
