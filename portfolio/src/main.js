@@ -10,7 +10,7 @@ import { initStylus } from './stylus.js';
 import { buttonFor, keyOf } from './os/keymap.js';
 import { OS } from './os/os.js';
 import { track, once, firstFrame, slug } from './metrics.js';
-import { projects, learning } from './content.js';
+import { projects, learning, certifications } from './content.js';
 import { esc } from './os/ui.js';
 
 const DEG = Math.PI / 180;
@@ -426,6 +426,7 @@ let pendingApp = null;
     ${item('work')}
     <div class="jump-tray"><p>Projects</p>${projects.map((p) => item(p.id, false)).join('')}</div>
     <div class="jump-tray"><p>Learning</p>${learning.map((l) => item(l.id, false)).join('')}</div>
+    <div class="jump-tray"><p>Certifications</p>${certifications.map((c) => item(c.id, false)).join('')}</div>
     ${item('contact', 'Email, LinkedIn, GitHub and more')}
   </div>`;
 }

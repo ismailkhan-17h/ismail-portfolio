@@ -2,7 +2,7 @@
 // exports a mount({ top, bottom, ui, os, system, app }) that fills the two
 // native-pixel screens (see kit.js for the contract). This file is only the
 // registry: what the home menu shows for each app and which mount runs it.
-import { projects, learning, contact, profile } from '../content.js';
+import { projects, learning, certifications, contact, profile } from '../content.js';
 import { ICONS, esc } from './ui.js';
 import { mount as mountAbout } from './apps/about.js';
 import { mount as mountResume } from './apps/resume.js';
@@ -28,6 +28,7 @@ export function buildApps() {
     })),
     // tapping these opens GitHub straight away (see launch() in os.js)
     ...learning.map((l) => ({ id: l.id, title: l.name, short: l.short, subtitle: l.tagline, color: l.color, icon: ICONS[l.icon] || ICONS.code, href: l.url })),
+    ...certifications.map((c) => ({ id: c.id, title: c.name, short: c.short, subtitle: c.tagline, color: c.color, icon: ICONS[c.icon] || ICONS.code, href: c.url })),
     { id: 'contact', title: 'Contact & Socials', short: 'Contact', subtitle: ['Email', ...contact.links.map((l) => l.label)].join(' · '), color: '#14b8a6', icon: ICONS.mail, mount: mountContact },
     { id: 'settings', title: 'Settings', subtitle: 'Shell colour, screen and power', color: '#64748b', icon: ICONS.gear, mount: mountSettings },
   ];
@@ -38,4 +39,5 @@ export function buildApps() {
 export const FOLDERS = [
   { id: 'projects', title: 'Projects', noun: 'projects', apps: projects.map((p) => p.id) },
   { id: 'learning', title: 'Learning', noun: 'repos', apps: learning.map((l) => l.id) },
+  { id: 'certifications', title: 'Certifications', noun: 'certificates', apps: certifications.map((c) => c.id) },
 ];

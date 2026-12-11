@@ -23,6 +23,7 @@ export const work = [
     company: 'Data Internship Search',
     role: 'Looking for data internships',
     period: 'Present',
+    duration: 'Ongoing',
     location: 'Bengaluru, India',
     summary: 'Searching for data engineering and data analyst internships where I can learn on real pipelines.',
     stack: ['Python', 'SQL', 'ETL', 'Databricks', 'PySpark'],
@@ -35,7 +36,8 @@ export const work = [
   {
     company: 'PSAIAC, Presidency University',
     role: 'AI GPU Summer Intern',
-    period: 'Jun 2026 - Jul 2026 ⋅ 2 wks',
+    period: 'Jun 2026 – Jul 2026',
+    duration: '2 wks',
     location: 'Bengaluru, India',
     summary: 'Two-week AI GPU Summer Internship Program at PSAIAC, Presidency University Bangalore, ending in an NLP capstone.',
     stack: ['Python', 'SmolLM2', 'LoRA (PEFT)', 'BitsAndBytes', 'Gradio'],
@@ -71,6 +73,18 @@ export const projects = [
 export const learning = [
   { id: 'learning-sql', name: 'Learning SQL', short: 'Learning SQL', tagline: 'SQL fundamentals and practice (SSMS). Opens GitHub.', url: 'https://github.com/ismailkhan-17h/learning-sql', color: '#4479a1', icon: 'cube' },
   { id: 'learning-python', name: 'Learning Python', short: 'Learning Python', tagline: 'Python fundamentals and practice. Opens GitHub.', url: 'https://github.com/ismailkhan-17h/learning-python', color: '#3776ab', icon: 'code' },
+];
+
+export const certifications = [
+  {
+    id: 'cert-ai-prompts',
+    name: 'AI Prompts: Prompting Techniques',
+    short: 'AI Prompts',
+    tagline: 'Coddy · Nov 2026. Opens the certificate.',
+    url: 'https://coddy.tech/certifications/cWoLvH-prompts-aKdCGB',
+    color: '#f59e0b',
+    icon: 'spark',
+  },
 ];
 
 // Résumé: put the file in /public and set pdf: '/Ismail-Khan-Resume.pdf'

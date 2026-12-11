@@ -47,7 +47,7 @@ export function mount({ top, bottom, ui }) {
   bottom.classList.add('wk');
   const jobs = work.map((w, i) => {
     const { a, b } = span(w.period);
-    return { ...w, i, a, b, len: length(a, b), ini: initials(w.company), tile: TILE[i % TILE.length] };
+    return { ...w, i, a, b, len: w.duration || length(a, b), ini: initials(w.company), tile: TILE[i % TILE.length] };
   });
   const tile = (j, cls = '') =>
     `<span class="wk-tile${cls}" style="--t:${j.tile}"><b class="${j.ini.length > 2 ? 'long' : ''}">${esc(j.ini)}</b></span>`;
